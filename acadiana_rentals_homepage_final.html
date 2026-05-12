@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acadiana Rentals — Lafayette, Louisiana</title>
+<meta name="description" content="Family-owned short-term rentals in Lafayette, Louisiana. Book direct — no Airbnb fees. Homes for couples, families and work crews in the heart of Cajun Country.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink:   #1A1612;
+  --mist:  #F7F3EC;
+  --stone: #E8E2D9;
+  --dust:  #9A9088;
+  --rust:  #A63D2F;
+  --rust2: #C04C3C;
+  --moss:  #2E4632;
+  --moss2: #3D6347;
+  --gold:  #C49A3C;
+  --white: #FEFCF8;
+  --r: 6px;
+}
+body { background: var(--mist); color: var(--ink); font-family: 'Jost', sans-serif; font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--moss);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3.5rem; height: 58px;
+}
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--white); letter-spacing: .03em; }
+.logo em { font-style: italic; color: var(--gold); }
+nav ul { list-style: none; display: flex; gap: 2.5rem; align-items: center; }
+nav a { font-size: .75rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: rgba(254,252,248,.6); transition: color .2s; }
+nav a:hover { color: var(--white); }
+.nav-book { background: var(--rust); color: var(--white) !important; padding: .45rem 1.25rem; border-radius: var(--r); font-size: .72rem !important; letter-spacing: .1em !important; transition: background .2s !important; }
+.nav-book:hover { background: var(--rust2) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 90vh; background: var(--moss);
+  display: grid; grid-template-columns: 52% 48%;
+  position: relative; overflow: hidden;
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(-55deg, transparent 0, transparent 30px, rgba(255,255,255,.016) 30px, rgba(255,255,255,.016) 31px);
+}
+.hero-left {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 3.5rem 6rem 5rem;
+}
+.hero-tag {
+  font-size: .68rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.75rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.hero-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 600; line-height: 1.08;
+  color: var(--white); margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-slogan {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1rem; color: rgba(254,252,248,.55);
+  border-left: 2px solid rgba(196,154,60,.5);
+  padding-left: 1rem; margin-bottom: 2.5rem; line-height: 1.7;
+}
+.hero-btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+.btn-solid {
+  background: var(--rust); color: var(--white);
+  padding: .8rem 2rem; border-radius: var(--r);
+  font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  transition: background .2s, transform .1s; display: inline-block;
+}
+.btn-solid:hover { background: var(--rust2); transform: translateY(-1px); }
+.btn-outline {
+  border: 1px solid rgba(254,252,248,.28); color: rgba(254,252,248,.75);
+  padding: .8rem 2rem; border-radius: var(--r);
+  font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: border-color .2s, color .2s; display: inline-block;
+}
+.btn-outline:hover { border-color: rgba(254,252,248,.6); color: var(--white); }
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-end;
+  padding: 3rem 3.5rem 3rem 0;
+}
+.hero-card {
+  width: 100%;
+  background: rgba(254,252,248,.07);
+  border: 1px solid rgba(196,154,60,.22);
+  border-radius: 8px; overflow: hidden;
+}
+/* REPLACE .hero-img-placeholder with a real <img> tag pointing to your hero photo */
+.hero-img-placeholder {
+  width: 100%; height: 240px;
+  background: rgba(196,154,60,.08);
+  border-bottom: 1px solid rgba(196,154,60,.15);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .4rem;
+}
+.ph-label { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(196,154,60,.5); }
+.ph-file  { font-size: .68rem; font-family: monospace; color: rgba(196,154,60,.35); }
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); }
+.stat { padding: 1rem .5rem; text-align: center; border-right: 1px solid rgba(254,252,248,.07); }
+.stat:last-child { border-right: none; }
+.stat-n { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--gold); display: block; line-height: 1; }
+.stat-l { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(254,252,248,.4); margin-top: .25rem; display: block; }
+
+/* ── SECTION BASE ── */
+.section { padding: 5.5rem 5rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.eyebrow {
+  font-size: .67rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--rust); margin-bottom: .75rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.eyebrow::after { content: ''; flex: 0 0 18px; height: 1px; background: var(--rust); }
+h2.display { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 600; line-height: 1.18; color: var(--ink); }
+h2.display em { font-style: italic; color: var(--rust); }
+h2.display-light { color: var(--white); }
+h2.display-light em { color: var(--gold); }
+
+/* ── WHY BOOK DIRECT ── */
+.why { background: var(--white); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 2.75rem; align-items: start; }
+.why-copy p { font-size: .92rem; color: #3A3430; line-height: 1.85; margin-bottom: .9rem; }
+.why-copy strong { font-weight: 500; color: var(--rust); }
+.sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .95rem; color: var(--moss); margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--stone); }
+.perks { display: flex; flex-direction: column; gap: .7rem; }
+.perk {
+  display: grid; grid-template-columns: 32px 1fr; gap: .75rem; align-items: start;
+  padding: 1rem 1.25rem; background: var(--mist); border-radius: var(--r);
+  border-left: 2px solid var(--rust);
+}
+.perk-ico { font-size: .95rem; margin-top: .1rem; }
+.perk-t { font-size: .83rem; font-weight: 500; color: var(--ink); margin-bottom: .2rem; }
+.perk-d { font-size: .78rem; color: var(--dust); line-height: 1.55; }
+
+/* ── PROPERTIES ── */
+.props { background: var(--mist); }
+/* Properties grid: 3 equal cards */
+.props-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.75rem; }
+.prop-card {
+  background: var(--white); border: 1px solid var(--stone);
+  border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+}
+.prop-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,22,18,.1); }
+/* PHOTO SLOT — replace .prop-img-ph with <img src="your-photo.jpg" alt="..."> inside .prop-img */
+.prop-img { min-height: 220px; position: relative; background: var(--moss); overflow: hidden; }
+.prop-img-ph {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .35rem;
+  background: rgba(46,70,50,.85);
+}
+.prop-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,22,18,.55) 0%, transparent 55%); }
+.prop-badge {
+  position: absolute; bottom: 1rem; left: 1rem; z-index: 2;
+  background: var(--gold); color: var(--ink);
+  font-size: .6rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  padding: .25rem .7rem; border-radius: 3px;
+}
+.prop-body { padding: 1.5rem 1.5rem 1.75rem; flex: 1; display: flex; flex-direction: column; }
+.prop-loc { font-size: .67rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--rust); margin-bottom: .4rem; }
+.prop-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin-bottom: .6rem; }
+.prop-stars { font-size: .75rem; color: var(--gold); margin-bottom: .75rem; }
+.prop-stars span { color: var(--dust); margin-left: .3rem; font-size: .72rem; }
+.prop-desc { font-size: .82rem; color: #4A4440; line-height: 1.75; flex: 1; margin-bottom: 1.25rem; }
+.prop-specs {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  margin-bottom: 1.25rem; padding-top: .85rem;
+  border-top: 1px solid var(--stone);
+}
+.spec-pill { font-size: .68rem; padding: .22rem .6rem; background: var(--mist); border-radius: 20px; color: #4A4440; }
+.prop-cta {
+  display: inline-block; background: var(--moss); color: var(--white);
+  padding: .62rem 1.4rem; border-radius: var(--r);
+  font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  transition: background .2s; align-self: flex-start;
+}
+.prop-cta:hover { background: var(--moss2); }
+
+/* ── LOCAL SECTION ── */
+.local { background: var(--moss); position: relative; overflow: hidden; }
+.local-grain {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse at 25% 70%, rgba(196,154,60,.1) 0%, transparent 55%),
+    repeating-linear-gradient(-55deg, transparent 0, transparent 30px, rgba(255,255,255,.013) 30px, rgba(255,255,255,.013) 31px);
+}
+.local-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; }
+.local .eyebrow { color: var(--gold); }
+.local .eyebrow::after { background: var(--gold); }
+.local-body p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.02rem; color: rgba(254,252,248,.68); line-height: 1.9; margin-bottom: .85rem; }
+.local-body strong { color: var(--gold); font-style: normal; font-weight: 600; }
+.local-items { display: flex; flex-direction: column; gap: .6rem; }
+.local-item {
+  display: grid; grid-template-columns: 26px 1fr; gap: .7rem; align-items: start;
+  padding: .9rem 1.1rem;
+  background: rgba(254,252,248,.05); border: 1px solid rgba(196,154,60,.14);
+  border-radius: var(--r);
+}
+.li-ico { font-size: .9rem; margin-top: .1rem; }
+.li-t { font-size: .78rem; font-weight: 500; color: var(--gold); margin-bottom: .15rem; }
+.li-d { font-size: .75rem; color: rgba(254,252,248,.55); line-height: 1.55; }
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  background: var(--rust); padding: 3rem 5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+}
+.cta-text { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 600; color: var(--white); line-height: 1.25; }
+.cta-text em { font-style: italic; color: rgba(254,252,248,.72); }
+.btn-white { background: var(--white); color: var(--rust); padding: .85rem 2.2rem; border-radius: var(--r); font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; transition: background .2s; display: inline-block; }
+.btn-white:hover { background: var(--mist); }
+
+/* ── FOOTER ── */
+footer { background: var(--ink); padding: 2rem 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--white); }
+.footer-logo em { font-style: italic; color: var(--gold); }
+.footer-copy { font-size: .7rem; color: rgba(254,252,248,.28); }
+.footer-email a { font-size: .73rem; color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.hero-tag    { animation: fadeUp .5s ease both; }
+.hero h1     { animation: fadeUp .6s .1s ease both; }
+.hero-slogan { animation: fadeUp .6s .2s ease both; }
+.hero-btns   { animation: fadeUp .6s .3s ease both; }
+.hero-card   { animation: fadeUp .7s .35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav>
+  <div class="logo">Acadiana<em>Rentals</em></div>
+  <ul>
+    <li><a href="#properties">Browse</a></li>
+    <li><a href="#why">Why Direct</a></li>
+    <li><a href="#local">Local</a></li>
+    <li><a href="#" class="nav-book">Book Direct →</a></li>
+  </ul>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+     PHOTO: 15_dsc08075.jpg (213 E Cypress golden-hour porch)
+     Alt:   "Covered front porch at golden hour — Acadiana Rentals
+             short-term rental in Lafayette Louisiana near downtown"
+════════════════════════════════════════════ -->
+<section class="hero" style="padding:0;">
+  <div class="hero-pattern"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Lafayette, Louisiana · Cajun Country</div>
+    <h1>A real home<br>in the heart of<br><em>Lafayette.</em></h1>
+    <p class="hero-slogan">"Your Home Away from Home<br>in the Heart of Lafayette"</p>
+    <div class="hero-btns">
+      <a href="#properties" class="btn-solid">Browse Properties</a>
+      <a href="#why" class="btn-outline">Why Book Direct?</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <!-- ▼ REPLACE THIS BLOCK with <img src="images/15_dsc08075.jpg" alt="..."> -->
+      <div class="hero-img-placeholder">
+        <span class="ph-label">Hero image</span>
+        <span class="ph-file">images/15_dsc08075.jpg</span>
+        <span class="ph-file">213 E Cypress — golden hour porch</span>
+      </div>
+      <!-- ▲ END REPLACE -->
+      <div class="stats-row">
+        <div class="stat"><span class="stat-n">40+</span><span class="stat-l">Homes</span></div>
+        <div class="stat"><span class="stat-n">4.7★</span><span class="stat-l">Avg rating</span></div>
+        <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Local team</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     WHY BOOK DIRECT
+════════════════════════════════════════════ -->
+<section class="why section" id="why">
+  <div class="section-inner">
+    <div class="eyebrow">Why book direct</div>
+    <h2 class="display">Skip the fees.<br><em>Keep the warmth.</em></h2>
+    <div class="why-grid">
+      <div class="why-copy">
+        <p>We're not an algorithm. We're your neighbors — and every home in our portfolio has been personally walked through by our team. When you book direct, you skip the <strong>Airbnb service fee (14–16%)</strong> and reach a real person who knows your home by name.</p>
+        <p>From the smart lock code to the best boudin spot two blocks away — we've got you covered before you even arrive.</p>
+        <p class="sig">— Everett Chance Gabehart &amp; the Acadiana Rentals family</p>
+      </div>
+      <div class="perks">
+        <div class="perk">
+          <div class="perk-ico">💸</div>
+          <div>
+            <div class="perk-t">No platform fees — ever</div>
+            <div class="perk-d">Save 14–16% compared to Airbnb or VRBO. On a week-long stay that's real money back in your pocket.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-ico">📞</div>
+          <div>
+            <div class="perk-t">A real person, always</div>
+            <div class="perk-d">Not a chatbot. Not a call center. Us — locally, directly, right now.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-ico">🔑</div>
+          <div>
+            <div class="perk-t">Smart locks, self check-in</div>
+            <div class="perk-d">Every home has keypad entry. Arrive on your schedule — no key exchanges, no waiting.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-ico">🏡</div>
+          <div>
+            <div class="perk-t">Flexible for your stay</div>
+            <div class="perk-d">Festival weekend? Month-long work project? Extended stays and custom arrangements — we work with you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PROPERTY CARDS
+     3 confirmed properties with accurate data
+════════════════════════════════════════════ -->
+<section class="props section" id="properties">
+  <div class="section-inner">
+    <div class="eyebrow">Our properties</div>
+    <h2 class="display">Spaces that feel<br><em>like yours.</em></h2>
+
+    <div class="props-grid">
+
+      <!-- ─────────────────────────────────────
+           CARD 1: 213 E Cypress St
+           1 BR · 1 Bath · Near UL & Downtown
+           Rating: 1 review (new listing)
+           HERO PHOTO: 3_010_dsc08033_reedit_d36495a0.jpg
+             (living room — monstera, shiplap ceiling,
+              linen curtains, dark hardwood floors)
+           Alt: "Living room with shiplap ceiling and
+                 monstera plant at 213 E Cypress Street
+                 Lafayette Louisiana short-term rental
+                 near UL Lafayette and downtown"
+      ───────────────────────────────────────── -->
+      <div class="prop-card">
+        <div class="prop-img">
+          <!-- ▼ REPLACE with <img src="images/3_010_dsc08033_reedit_d36495a0.jpg" alt="..."> -->
+          <div class="prop-img-ph">
+            <span class="ph-label" style="color:rgba(196,154,60,.5)">Card image</span>
+            <span class="ph-file" style="color:rgba(196,154,60,.35); font-family:monospace; font-size:.65rem;">3_010_dsc08033_reedit_d36495a0.jpg</span>
+          </div>
+          <!-- ▲ END REPLACE -->
+          <div class="prop-img-overlay"></div>
+          <div class="prop-badge">Near UL &amp; Downtown</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-loc">213 E Cypress St · Lafayette</div>
+          <div class="prop-name">The Cypress Cottage</div>
+          <div class="prop-stars">★★★★★ <span>New listing</span></div>
+          <p class="prop-desc">
+            A sage-green 1920s craftsman bungalow one block from Festival International. Inside: shiplap ceilings, dark hardwood floors, a built-in speaker recliner sofa, wall-mounted TV, and an original arched farmhouse sink in the kitchen. The golden-hour front porch with its wood bench is the kind of spot you don't want to leave.
+          </p>
+          <div class="prop-specs">
+            <span class="spec-pill">1 bedroom</span>
+            <span class="spec-pill">1 bathroom</span>
+            <span class="spec-pill">In-unit laundry</span>
+            <span class="spec-pill">Smart lock</span>
+            <span class="spec-pill">Near UL Lafayette</span>
+          </div>
+          <a href="#" class="prop-cta">Book this home →</a>
+        </div>
+      </div>
+
+
+      <!-- ─────────────────────────────────────
+           CARD 2: 108 W 7th St
+           4 BR · 1 Bath · Downtown Lafayette
+           Rating: 2 reviews (new listing)
+           HERO PHOTO: 1_001_dsc09248_reedit_45e7ebee.jpg
+             (exterior front — solar panels, covered porch,
+              red columns, mature trees)
+           Alt: "Solar-powered craftsman home with covered
+                 porch at 108 W 7th Street Lafayette
+                 Louisiana 4 bedroom vacation rental
+                 walkable to downtown"
+      ───────────────────────────────────────── -->
+      <div class="prop-card">
+        <div class="prop-img">
+          <!-- ▼ REPLACE with <img src="images/1_001_dsc09248_reedit_45e7ebee.jpg" alt="..."> -->
+          <div class="prop-img-ph">
+            <span class="ph-label" style="color:rgba(196,154,60,.5)">Card image</span>
+            <span class="ph-file" style="color:rgba(196,154,60,.35); font-family:monospace; font-size:.65rem;">1_001_dsc09248_reedit_45e7ebee.jpg</span>
+          </div>
+          <!-- ▲ END REPLACE -->
+          <div class="prop-img-overlay"></div>
+          <div class="prop-badge">Solar powered</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-loc">108 W 7th St · Downtown Lafayette</div>
+          <div class="prop-name">The Seventh Street House</div>
+          <div class="prop-stars">★★★★★ <span>New listing</span></div>
+          <p class="prop-desc">
+            Solar panels on the roof, a crystal chandelier in the master suite, a dark walnut kitchen island big enough for the whole group — this four-bedroom home doesn't choose between character and comfort. A cedar pergola shades the backyard brick patio. Walk to restaurants, festivals, and everything downtown Lafayette has going on.
+          </p>
+          <div class="prop-specs">
+            <span class="spec-pill">4 bedrooms</span>
+            <span class="spec-pill">1 bathroom</span>
+            <span class="spec-pill">In-unit laundry</span>
+            <span class="spec-pill">Backyard pergola</span>
+            <span class="spec-pill">Walk to downtown</span>
+            <span class="spec-pill">Solar powered</span>
+          </div>
+          <a href="#" class="prop-cta">Book this home →</a>
+        </div>
+      </div>
+
+
+      <!-- ─────────────────────────────────────
+           CARD 3: 506 Elizabeth Ave
+           1 BR · 1 Bath · Near Downtown & Cafes
+           Rating: 4.33
+           HERO PHOTO: 2_006_dsc08629_reedit_5f076fb6.jpg
+             (living/bedroom — brown leather loveseat,
+              queen bed, crown moulding, hardwood floors)
+           Alt: "Bright living room with original hardwood
+                 floors and crown moulding at 506 Elizabeth
+                 Avenue Lafayette Louisiana cottage rental
+                 near downtown cafes and restaurants"
+      ───────────────────────────────────────── -->
+      <div class="prop-card">
+        <div class="prop-img">
+          <!-- ▼ REPLACE with <img src="images/2_006_dsc08629_reedit_5f076fb6.jpg" alt="..."> -->
+          <div class="prop-img-ph">
+            <span class="ph-label" style="color:rgba(196,154,60,.5)">Card image</span>
+            <span class="ph-file" style="color:rgba(196,154,60,.35); font-family:monospace; font-size:.65rem;">2_006_dsc08629_reedit_5f076fb6.jpg</span>
+          </div>
+          <!-- ▲ END REPLACE -->
+          <div class="prop-img-overlay"></div>
+          <div class="prop-badge">★ 4.33 rated</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-loc">506 Elizabeth Ave · Lafayette</div>
+          <div class="prop-name">The Elizabeth Cottage</div>
+          <div class="prop-stars">★★★★ <span>4.33 · Well loved</span></div>
+          <p class="prop-desc">
+            Original hardwood floors, crown moulding on every ceiling, a wall-mounted TV facing a leather recliner loveseat — this one-bedroom cottage is as comfortable as it looks. The kitchen has an original farmhouse sink and everything you need for a real home-cooked meal. A short walk to downtown cafes, live music, and the best food Lafayette has to offer.
+          </p>
+          <div class="prop-specs">
+            <span class="spec-pill">1 bedroom</span>
+            <span class="spec-pill">1 bathroom</span>
+            <span class="spec-pill">Washer &amp; dryer</span>
+            <span class="spec-pill">Smart lock</span>
+            <span class="spec-pill">Near cafes &amp; downtown</span>
+          </div>
+          <a href="#" class="prop-cta">Book this home →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     LOCAL LAFAYETTE
+════════════════════════════════════════════ -->
+<section class="local section" id="local">
+  <div class="local-grain"></div>
+  <div class="local-inner">
+    <div>
+      <div class="eyebrow">Local Lafayette</div>
+      <h2 class="display display-light">We didn't<br>just move here.<br><em>We grew up here.</em></h2>
+    </div>
+    <div>
+      <div class="local-body">
+        <p>Lafayette isn't just where our properties are — <strong>it's who we are.</strong> Every home we manage reflects the culture: real hardwood floors, front porches made for sitting, kitchens big enough for a proper crawfish étouffée.</p>
+      </div>
+      <div class="local-items">
+        <div class="local-item">
+          <div class="li-ico">🎺</div>
+          <div>
+            <div class="li-t">Festival experts</div>
+            <div class="li-d">Several of our homes are walking distance to Festival International and the Mardi Gras parade routes. Ask us which one is right for your trip.</div>
+          </div>
+        </div>
+        <div class="local-item">
+          <div class="li-ico">🏗️</div>
+          <div>
+            <div class="li-t">Work crews welcome</div>
+            <div class="li-d">Extended stays, large groups, corporate teams — we know what working crews actually need and we set it up before you arrive.</div>
+          </div>
+        </div>
+        <div class="local-item">
+          <div class="li-ico">🍲</div>
+          <div>
+            <div class="li-t">Your personal Lafayette guide</div>
+            <div class="li-d">Best boudin at dawn. Best étouffée worth driving across town for. Just ask — we'll send you right.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CTA STRIP
+════════════════════════════════════════════ -->
+<div class="cta-strip">
+  <div class="cta-text">Skip the fees.<br><em>Book directly with us.</em></div>
+  <a href="#" class="btn-white">Browse All Homes →</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Acadiana<em>Rentals</em></div>
+  <div class="footer-copy">© 2026 Acadiana Rentals LLC · Lafayette, Louisiana</div>
+  <div class="footer-email"><a href="mailto:contact@acadianarentals.com">contact@acadianarentals.com</a></div>
+</footer>
+
+</body>
+</html>
