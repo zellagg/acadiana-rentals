@@ -31,15 +31,16 @@ nav {
   position: sticky; top: 0; z-index: 50;
   background: var(--moss);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 3.5rem; height: 58px;
+  padding: .5rem 3.5rem; min-height: 58px;
+  flex-wrap: wrap; gap: .75rem;
 }
 .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--white); letter-spacing: .03em; }
 .logo em { font-style: italic; color: var(--gold); }
-nav ul { list-style: none; display: flex; gap: 2.5rem; align-items: center; }
+nav ul { list-style: none; display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; row-gap: .5rem; }
 nav a { font-size: .75rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: rgba(254,252,248,.6); transition: color .2s; }
 nav a:hover { color: var(--white); }
-.nav-book { background: var(--rust); color: var(--white) !important; padding: .45rem 1.25rem; border-radius: var(--r); font-size: .72rem !important; letter-spacing: .1em !important; transition: background .2s !important; }
-.nav-book:hover { background: var(--rust2) !important; }
+.nav-widget-slot { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+.nav-widget-slot #search-widget_IO312PWQ { width: min(100vw - 2rem, 380px); max-width: 100%; }
 
 /* ── HERO ── */
 .hero {
@@ -265,7 +266,9 @@ footer { background: var(--ink); padding: 2rem 5rem; display: flex; align-items:
     <li><a href="#properties">Browse</a></li>
     <li><a href="#why">Why Direct</a></li>
     <li><a href="#local">Local</a></li>
-    <li><a href="#" class="nav-book">Book Direct →</a></li>
+    <li class="nav-widget-slot">
+      <div id="search-widget_IO312PWQ"><script>!function(e,t,a,n,c,r){function s(t){e.console.log("[Guesty Embedded Widget]:",t)}var i,d,l,o,y,m,g,h,p,u;n&&(i=n,d=t.getElementsByTagName("head")[0],(l=t.createElement("link")).rel="stylesheet",l.type="text/css",l.href=i,l.media="all",d.appendChild(l)),o=function(){try{e[a].create(r).catch(function(e){s(e.message)})}catch(e){s(e.message)}},h=!1,y=c,m=function(){h||this.readyState&&"complete"!=this.readyState||(h=!0,o())},(g=t.createElement("script")).type="text/javascript",g.src=y,g.async="true",g.onload=g.onreadystatechange=m,p=g,(u=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,u)}(window,document,"GuestySearchBarWidget","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.css","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.js",{"siteUrl":"www.acadianarentals.com","color":"#206CFF"});</script></div>
+    </li>
   </ul>
 </nav>
 
